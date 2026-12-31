@@ -16,7 +16,14 @@ type Entry = {
 	link?: string;
 };
 
+/** 오래된 것부터 적습니다. */
 export const experience: Entry[] = [
+	{ what: "Korea University", where: "Department of Cyber Defense", when: "Mar 2023 – Feb 2027" },
+	{
+		what: "Best of the Best 14th",
+		where: "Vulnerability Analysis Track",
+		when: "2025",
+	},
 	{ what: "THEORI", where: "Researcher Intern, Xint", when: "Jul 2026 – Present" },
 ];
 
@@ -112,14 +119,5 @@ export const papers: Entry[] = [
 		what: "다중 에이전트 시스템의 공격 표면 분석을 통한 공격 벡터 도출",
 		where: "한국정보보호학회",
 		when: "",
-	},
-];
-
-export const education: Entry[] = [
-	{ what: "Korea University", where: "Department of Cyber Defense", when: "Mar 2023 – Feb 2027" },
-	{
-		what: "Best of the Best 14th",
-		where: "Vulnerability Analysis Track",
-		when: "2025",
 	},
 ];

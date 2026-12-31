@@ -9,7 +9,6 @@ import { site } from "@/config";
 import {
 	activities,
 	awards,
-	education,
 	experience,
 	papers,
 	presentations,
@@ -61,9 +60,7 @@ const postOf = (id: string) => posts.find((p) => p.id.startsWith(`${id.toLowerCa
 		<PostList posts={posts.slice(0, 3)} />
 		<a class="more" href="/blog/">See all {posts.length} posts</a>
 	</Card>
-	<Card title="Experience & Education" icon="briefcase">
-		<Entries items={[...experience, ...education]} />
-	</Card>
+	<Card title="Experience" icon="briefcase"><Entries items={experience} /></Card>
 	<Card title="Activities" icon="users"><Entries items={activities} /></Card>
 	<Card title="Presentations" icon="presentation"><Entries items={presentations} /></Card>
 	<Card title="Achievements & Awards" icon="trophy"><Entries items={awards} /></Card>
