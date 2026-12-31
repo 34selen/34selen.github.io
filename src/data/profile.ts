@@ -50,7 +50,7 @@ export const presentations: Entry[] = [
 
 export const awards: Entry[] = [
 	{ what: "고려대학교 해커톤 HACKUTHON", where: "1st Place", when: "2023" },
-	{ what: "제 5회 부산.울산 정보보호 경진대회", where: "장려상", when: "" },
+	{ what: "제5회 KOSPO 부산·울산 정보보안 경진대회", where: "장려상", when: "2024" },
 	{ what: "숭실대 해킹방어대회 대학부", where: "최우수상", when: "2025" },
 	{ what: "HackerOne South Korea", where: "1st Place", when: "Jan – Jun 2026" },
 	{ what: "핵테온 세종", where: "우수상", when: "2026" },
@@ -70,6 +70,7 @@ export const zeroDays: { year: string; found: [string, number][] }[] = [
 			["n8n", 8],
 			["Matomo", 7],
 			["ownCloud", 4],
+			["TYPO3", 3],
 			["Kadence Blocks", 3],
 			["Grafana", 2],
 			["Apache Airflow", 2],
