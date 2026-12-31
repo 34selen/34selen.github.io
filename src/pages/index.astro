@@ -61,7 +61,9 @@ const postOf = (id: string) => posts.find((p) => p.id.startsWith(`${id.toLowerCa
 		<PostList posts={posts.slice(0, 3)} />
 		<a class="more" href="/blog/">See all {posts.length} posts</a>
 	</Card>
-	<Card title="Experience" icon="briefcase"><Entries items={experience} /></Card>
+	<Card title="Experience & Education" icon="briefcase">
+		<Entries items={[...experience, ...education]} />
+	</Card>
 	<Card title="Activities" icon="users"><Entries items={activities} /></Card>
 	<Card title="Presentations" icon="presentation"><Entries items={presentations} /></Card>
 	<Card title="Achievements & Awards" icon="trophy"><Entries items={awards} /></Card>
@@ -94,7 +96,6 @@ const postOf = (id: string) => posts.find((p) => p.id.startsWith(`${id.toLowerCa
 		</dl>
 	</Card>
 	<Card title="Papers" icon="scroll-text"><Entries items={papers} /></Card>
-	<Card title="Education" icon="graduation-cap"><Entries items={education} /></Card>
 </Layout>
 
 <style>

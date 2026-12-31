@@ -116,7 +116,7 @@ export const papers: Entry[] = [
 ];
 
 export const education: Entry[] = [
-	{ what: "Korea University", where: "Department of Cyber Defense", when: "2023 –" },
+	{ what: "Korea University", where: "Department of Cyber Defense", when: "Mar 2023 – Feb 2027" },
 	{
 		what: "Best of the Best 14th",
 		where: "Vulnerability Analysis Track",
