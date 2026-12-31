@@ -1,0 +1,11 @@
+---
+import Icon from "./Icon.astro";
+
+type Props = { title?: string; icon?: string; class?: string; id?: string };
+const { title, icon, class: className, id } = Astro.props;
+---
+
+<section class:list={["card", className]} id={id}>
+	{title && <h2 class="card-title">{icon && <Icon name={icon} />}{title}</h2>}
+	<slot />
+</section>

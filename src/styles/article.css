@@ -1,0 +1,80 @@
+/* 글 본문 */
+.prose :is(h1, h2, h3, h4) {
+	margin: 2.25rem 0 0.75rem;
+}
+.prose h2 {
+	font-size: 1.5rem;
+}
+.prose h3 {
+	font-size: 1.2rem;
+}
+.prose h4 {
+	font-size: 1.05rem;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose .expressive-code,
+.prose table {
+	margin: 1rem 0;
+}
+.prose ul,
+.prose ol {
+	padding-left: 1.4rem;
+}
+.prose ul {
+	list-style: disc;
+}
+.prose ol {
+	list-style: decimal;
+}
+.prose li {
+	margin-block: 0.35rem;
+}
+.prose li::marker {
+	color: var(--primary);
+}
+.prose a {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.prose img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 1.5rem auto;
+	border: 1px solid var(--line);
+}
+.prose hr {
+	height: 1px;
+	margin: 2rem 0;
+	border: 0;
+	background: var(--line);
+}
+.prose :not(pre) > code {
+	padding: 0.1rem 0.3rem;
+	background: #2b2b2b;
+	font: 0.92em var(--mono);
+}
+.prose blockquote {
+	margin: 1rem 0;
+	padding: 0.75rem 1rem;
+	border-left: 2px solid var(--primary);
+	background: rgb(var(--primary-rgb) / 0.12);
+}
+.prose blockquote > :first-child {
+	margin-top: 0;
+}
+.prose blockquote > :last-child {
+	margin-bottom: 0;
+}
+.prose table {
+	display: block;
+	overflow-x: auto;
+	border-collapse: collapse;
+}
+.prose :is(th, td) {
+	padding: 0.5rem 1.5rem 0.5rem 0;
+	border-bottom: 1px solid var(--line);
+	text-align: left;
+}

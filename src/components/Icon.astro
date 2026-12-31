@@ -1,0 +1,12 @@
+---
+import { icons } from "@iconify-json/lucide";
+import { getIconData, iconToSVG } from "@iconify/utils";
+
+type Props = { name: string };
+const { name } = Astro.props;
+const data = getIconData(icons, name);
+if (!data) throw new Error(`아이콘이 없습니다: ${name} (https://lucide.dev/icons)`);
+const svg = iconToSVG(data);
+---
+
+<svg viewBox={svg.attributes.viewBox} width="24" height="24" aria-hidden="true" set:html={svg.body} />

@@ -1,0 +1,70 @@
+---
+import { site } from "@/config";
+
+const path = Astro.url.pathname;
+const links = [
+	{ href: "/", text: "About", on: path === "/" },
+	{ href: "/blog/", text: "Posts", on: path.startsWith("/blog") },
+];
+---
+
+<nav>
+	<a class="name" href="/">{site.title}</a>
+	<ul>
+		{
+			links.map((l) => (
+				<li>
+					<a href={l.href} aria-current={l.on ? "page" : undefined}>{l.text}</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>
+
+<style>
+	nav {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		position: relative;
+		z-index: 5;
+		font-family: var(--mono);
+	}
+	a {
+		color: inherit;
+		padding: 0.55rem 0.6rem;
+	}
+	.name {
+		margin-left: -0.6rem;
+		font-size: 1.25rem;
+		font-weight: 800;
+	}
+	ul {
+		display: flex;
+		align-items: center;
+		margin-right: -0.6rem;
+	}
+	/* 배경 글자가 메뉴와 겹치지 않게 가립니다. */
+	.name,
+	ul {
+		background: var(--bg);
+	}
+	li {
+		position: relative;
+	}
+	li:not(:last-child)::after {
+		content: "/";
+		margin-inline: 0.4rem;
+		color: #8a8a8a;
+	}
+	a:hover,
+	a[aria-current] {
+		background: var(--primary);
+		color: var(--on-primary);
+		text-decoration: none;
+	}
+	.name:hover {
+		background: var(--bg);
+		color: var(--primary-light);
+	}
+</style>

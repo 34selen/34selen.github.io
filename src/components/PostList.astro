@@ -1,0 +1,50 @@
+---
+import { day, type Post, postUrl } from "@/utils/posts";
+
+type Props = { posts: Post[] };
+---
+
+<ul class="posts">
+	{
+		Astro.props.posts.map(({ id, data }) => (
+			<li data-tags={JSON.stringify(data.tags)} data-lang={data.lang} hidden={data.lang !== "en"}>
+				<a class="box" href={postUrl(id)}>
+					<span class="top">
+						<strong lang={data.lang}>{data.title}</strong>
+						<time datetime={data.createdAt.toISOString()}>{day(data.createdAt)}</time>
+					</span>
+					<span lang={data.lang}>{data.description}</span>
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.posts {
+		display: grid;
+		gap: 1rem;
+	}
+	.box {
+		display: grid;
+		gap: 0.6rem;
+	}
+	.top {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.25rem 1.5rem;
+	}
+	strong {
+		font: 700 1.1rem/1.4 var(--mono);
+	}
+	time {
+		flex: none;
+		color: var(--dim);
+		white-space: nowrap;
+	}
+	@media (max-width: 640px) {
+		.top {
+			flex-direction: column;
+		}
+	}
+</style>

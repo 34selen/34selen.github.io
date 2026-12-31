@@ -1,0 +1,206 @@
+/* 색은 여기서만 바꾸면 됩니다. 댓글 색은 public/giscus.css에 따로 있습니다. */
+:root {
+	--primary: #34d17a;
+	--primary-rgb: 52 209 122; /* 위 색을 숫자로 쓴 것 */
+	--primary-light: #5fe39a; /* 링크 */
+	--on-primary: #0b0b0b; /* 초록 바탕 위 글자 */
+	--bg: #0b0b0b;
+	--card: #121212;
+	--line: #353535;
+	--text: #f2f2f2;
+	--dim: #bdbdbd;
+	--sans: "Geist", "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif;
+	--mono: "Geist Mono", "Nanum Gothic Coding", "Pretendard Variable", monospace;
+	color-scheme: dark;
+}
+
+@font-face {
+	font-family: "Geist";
+	src: url("/fonts/Geist.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Geist Mono";
+	src: url("/fonts/GeistMono.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	min-width: 0;
+}
+html {
+	background: var(--bg);
+	scroll-padding-top: 2rem;
+}
+body {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 2rem;
+	color: var(--text);
+	font: 16px/1.65 var(--sans);
+	word-break: keep-all;
+	overflow-wrap: anywhere;
+	-webkit-font-smoothing: antialiased;
+}
+@media (min-width: 1345px) {
+	body {
+		padding-inline: 0;
+	}
+}
+input,
+button {
+	font: inherit;
+	color: inherit;
+}
+ul,
+ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--mono);
+	line-height: 1.35;
+	text-wrap: pretty;
+}
+a {
+	color: var(--primary-light);
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+:focus-visible {
+	outline: 2px solid var(--primary-light);
+	outline-offset: 2px;
+}
+::selection {
+	background: var(--primary);
+	color: var(--on-primary);
+}
+
+.bg canvas {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	width: 100vw;
+	pointer-events: none;
+}
+
+main {
+	margin-top: 2rem;
+}
+.columns {
+	display: grid;
+	grid-template-columns: 2fr 5fr;
+	gap: 2rem;
+	align-items: start;
+}
+.left,
+.right {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2rem;
+}
+.left {
+	position: sticky;
+	top: 2rem;
+	max-height: calc(100vh - 4rem);
+	overflow-y: auto;
+	scrollbar-width: thin;
+}
+
+.card {
+	padding: 1.5rem;
+	background: var(--card);
+	border: 1px solid var(--line);
+}
+.card-title {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0 0 1.25rem;
+	font-size: 1.4rem;
+}
+.card svg {
+	flex: none;
+	color: var(--primary);
+	filter: drop-shadow(0 0 4px var(--primary));
+}
+
+/* 누를 수 있는 칸 */
+.box {
+	padding: 1rem;
+	background: none;
+	border: 1px solid var(--line);
+	color: var(--text);
+	transition:
+		background-color 0.15s,
+		border-color 0.15s;
+}
+.box:hover {
+	background: rgb(var(--primary-rgb) / 0.12);
+	border-color: var(--primary);
+	text-decoration: none;
+}
+
+.icon-list {
+	display: grid;
+	gap: 0.75rem;
+}
+.icon-list :is(li, a) {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+.icon-list a {
+	flex: 1;
+	min-height: 32px;
+	color: var(--text);
+}
+
+footer {
+	margin-top: 2rem;
+	color: var(--dim);
+	font-size: 0.9rem;
+}
+
+@media (max-width: 1000px) {
+	.columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.left {
+		position: static;
+		max-height: none;
+	}
+}
+@media (max-width: 640px) {
+	body {
+		padding: 1rem;
+	}
+	main {
+		margin-top: 1rem;
+	}
+	.columns,
+	.left,
+	.right {
+		gap: 1rem;
+	}
+	.card {
+		padding: 1.25rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.box {
+		transition: none;
+	}
+}

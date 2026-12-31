@@ -1,0 +1,199 @@
+---
+import { Image } from "astro:assets";
+import avatar from "@/assets/avatar.png";
+import Card from "@/components/Card.astro";
+import Entries from "@/components/Entries.astro";
+import Icon from "@/components/Icon.astro";
+import PostList from "@/components/PostList.astro";
+import { site } from "@/config";
+import {
+	activities,
+	awards,
+	education,
+	experience,
+	papers,
+	presentations,
+	profile,
+	teamProject,
+	zeroDays,
+} from "@/data/profile";
+import Layout from "@/layouts/Layout.astro";
+import { getEnglishPosts, postUrl } from "@/utils/posts";
+
+const posts = await getEnglishPosts();
+const postOf = (id: string) => posts.find((p) => p.id.startsWith(`${id.toLowerCase()}-`))?.id;
+---
+
+<Layout>
+	<Fragment slot="left">
+		<Card>
+			<div class="me">
+				<Image src={avatar} width={120} height={120} densities={[1, 2, 3]} alt="" loading="eager" />
+				<div>
+					<h1>{site.name}</h1>
+					<p>{profile.name}</p>
+				</div>
+			</div>
+		</Card>
+		<Card>
+			<ul class="icon-list">
+				<li><a href={`mailto:${profile.email}`}><Icon name="mail" />Email</a></li>
+				<li><a href={profile.linkedin}><Icon name="linkedin" />LinkedIn</a></li>
+				<li><a href={site.github}><Icon name="github" />GitHub</a></li>
+			</ul>
+		</Card>
+	</Fragment>
+
+	<Card title="Who am I" icon="user">
+		<p class="tagline">{profile.tagline}</p>
+		<dl>
+			<dt>Name</dt>
+			<dd>{profile.name} ({site.name})</dd>
+			<dt>Team</dt>
+			<dd>{profile.team}</dd>
+			<dt>Email</dt>
+			<dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd>
+			<dt>LinkedIn</dt>
+			<dd><a href={profile.linkedin}>{profile.linkedin.replace(/^https:\/\/www\.|\/$/g, "")}</a></dd>
+		</dl>
+	</Card>
+	<Card title="Recent posts" icon="file-text">
+		<PostList posts={posts.slice(0, 3)} />
+		<a class="more" href="/blog/">See all {posts.length} posts</a>
+	</Card>
+	<Card title="Experience" icon="briefcase"><Entries items={experience} /></Card>
+	<Card title="Activities" icon="users"><Entries items={activities} /></Card>
+	<Card title="Presentations" icon="presentation"><Entries items={presentations} /></Card>
+	<Card title="Achievements & Awards" icon="trophy"><Entries items={awards} /></Card>
+	<Card title="0-days" icon="bug" id="zero-days">
+		{
+			zeroDays.map((y) => (
+				<div class="year">
+					<h3>
+						{y.year} <span>Total: {y.found.reduce((sum, [, n]) => sum + n, 0)}</span>
+					</h3>
+					<ul>
+						{y.found.map(([name, n]) => <li><span>{name}</span><b>{n}</b></li>)}
+					</ul>
+				</div>
+			))
+		}
+	</Card>
+	<Card title="Team Project" icon="folder-git-2">
+		<h3>{teamProject.name}</h3>
+		<p class="topic">{teamProject.topic}</p>
+		<dl>
+			<dt>CVEs</dt>
+			<dd class="ids">
+				{teamProject.cves.map((id) => {
+					const post = postOf(id);
+					return post ? <a href={postUrl(post)}>{id}</a> : <span>{id}</span>;
+				})}
+				<span>pending CVEs…</span>
+			</dd>
+		</dl>
+	</Card>
+	<Card title="Papers" icon="scroll-text"><Entries items={papers} /></Card>
+	<Card title="Education" icon="graduation-cap"><Entries items={education} /></Card>
+</Layout>
+
+<style>
+	h1 {
+		margin: 0.75rem 0 0;
+		font-size: 1.6rem;
+	}
+	.me p {
+		margin: 0;
+		color: var(--dim);
+	}
+	img {
+		display: block;
+	}
+	@media (max-width: 640px) {
+		.me {
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+		}
+		.me img {
+			width: 72px;
+			height: 72px;
+		}
+		h1 {
+			margin: 0;
+		}
+	}
+	b {
+		font-family: var(--mono);
+		color: var(--primary-light);
+	}
+	.tagline {
+		margin: 0 0 1rem;
+		font: 700 1.25rem/1.45 var(--mono);
+	}
+	dl {
+		display: grid;
+		grid-template-columns: 5.5rem minmax(0, 1fr);
+		gap: 0.5rem 1rem;
+		margin: 0;
+	}
+	dt {
+		color: var(--dim);
+	}
+	dd {
+		margin: 0;
+	}
+	h3 {
+		margin: 0 0 0.75rem;
+		font-size: 1.15rem;
+	}
+	h3 span {
+		margin-left: 0.5rem;
+		color: var(--primary-light);
+	}
+	.year + .year {
+		margin-top: 1.75rem;
+	}
+	.year ul {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 2.5rem;
+	}
+	.year li {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-block: 0.4rem;
+		border-bottom: 1px solid var(--line);
+	}
+	.year b {
+		flex: none;
+	}
+	.topic {
+		margin: -0.4rem 0 1rem;
+	}
+	.ids {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.1rem;
+		font-family: var(--mono);
+		font-size: 0.95rem;
+	}
+	.more {
+		display: inline-block;
+		margin-top: 0.75rem;
+		padding-block: 0.6rem;
+	}
+	@media (max-width: 640px) {
+		.year ul {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		dl {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+		dd {
+			margin-bottom: 0.75rem;
+		}
+	}
+</style>

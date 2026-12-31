@@ -1,0 +1,7 @@
+---
+// "0-day를"처럼 하이픈이 든 단어가 줄 끝에서 갈라지지 않게 합니다.
+type Props = { text: string };
+const parts = Astro.props.text.split(/(\S+-\S+)/);
+---
+
+{parts.map((p, i) => (i % 2 ? <span style="white-space:nowrap">{p}</span> : p))}

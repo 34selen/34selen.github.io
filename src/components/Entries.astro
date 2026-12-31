@@ -1,0 +1,60 @@
+---
+// 이름, 설명, 날짜가 한 줄씩 나오는 목록입니다.
+import NoBreak from "./NoBreak.astro";
+
+type Props = { items: { what: string; where?: string; when: string; link?: string }[] };
+const lang = (s: string) => (/[가-힣]/.test(s) ? "ko" : undefined);
+---
+
+<ul>
+	{
+		Astro.props.items.map((e) => (
+			<li>
+				<div lang={lang(e.what + (e.where ?? ""))}>
+					<b>{e.link ? <a href={e.link}><NoBreak text={e.what} /></a> : <NoBreak text={e.what} />}</b>
+					{e.where && <span>{e.where}</span>}
+				</div>
+				{e.when && <time>{e.when}</time>}
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	li {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.15rem 1.5rem;
+		padding-block: 0.7rem;
+	}
+	li + li {
+		border-top: 1px solid var(--line);
+	}
+	li:first-child {
+		padding-top: 0;
+	}
+	li:last-child {
+		padding-bottom: 0;
+	}
+	b {
+		display: block;
+		font-weight: 600;
+	}
+	span {
+		color: var(--dim);
+	}
+	b :global(span) {
+		color: inherit;
+	}
+	time {
+		flex: none;
+		color: var(--primary-light);
+		font-family: var(--mono);
+		font-size: 0.95rem;
+	}
+	@media (max-width: 640px) {
+		li {
+			flex-direction: column;
+		}
+	}
+</style>

@@ -1,0 +1,125 @@
+---
+import Card from "@/components/Card.astro";
+import PostList from "@/components/PostList.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getPosts } from "@/utils/posts";
+
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))]
+	.map((tag) => {
+		const count = (lang: string) =>
+			posts.filter((p) => p.data.lang === lang && p.data.tags.includes(tag)).length;
+		return { tag, en: count("en"), ko: count("ko") };
+	})
+	.sort((a, b) => b.en - a.en);
+---
+
+<Layout title="Posts" background="blog">
+	<Card slot="left" title="Tags" icon="tag">
+		<div class="tags">
+			{
+				tags.map((t) => (
+					<button type="button" data-tag={t.tag} data-en={t.en} data-ko={t.ko} aria-pressed="false">
+						{t.tag} <span>{t.en}</span>
+					</button>
+				))
+			}
+		</div>
+	</Card>
+	<Card>
+		<div class="head">
+			<h1 class="card-title">Posts</h1>
+			<div class="langs" role="group" aria-label="Language">
+				<button type="button" data-set="en" aria-pressed="true">English</button>
+				<button type="button" data-set="ko" aria-pressed="false" lang="ko">한국어</button>
+			</div>
+		</div>
+		<PostList posts={posts} />
+	</Card>
+</Layout>
+
+<style>
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+	button {
+		min-height: 40px;
+		padding: 0.35rem 0.7rem;
+		border: 0;
+		background: #262626;
+		cursor: pointer;
+	}
+	button:hover {
+		background: #383838;
+	}
+	button span {
+		color: var(--dim);
+	}
+	button[aria-pressed="true"],
+	button[aria-pressed="true"] span {
+		background: var(--primary);
+		color: var(--on-primary);
+	}
+	.head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		margin-bottom: 1.25rem;
+	}
+	h1 {
+		margin: 0;
+	}
+	.langs {
+		display: flex;
+	}
+	.langs button {
+		min-width: 5.5rem;
+	}
+</style>
+
+<script>
+	type Lang = "en" | "ko";
+	const tags = document.querySelectorAll<HTMLButtonElement>("[data-tag]");
+	const langs = document.querySelectorAll<HTMLButtonElement>("[data-set]");
+	const items = document.querySelectorAll<HTMLElement>("[data-tags]");
+
+	const query = new URLSearchParams(location.search);
+	let tag = query.get("tag");
+	let lang: Lang = (query.get("lang") ?? localStorage.getItem("lang")) === "ko" ? "ko" : "en";
+
+	function show() {
+		for (const b of langs) b.setAttribute("aria-pressed", String(b.dataset.set === lang));
+		for (const b of tags) {
+			b.setAttribute("aria-pressed", String(b.dataset.tag === tag));
+			b.querySelector("span")!.textContent = b.dataset[lang]!;
+			b.hidden = b.dataset[lang] === "0";
+		}
+		for (const i of items) {
+			i.hidden = i.dataset.lang !== lang || (!!tag && !JSON.parse(i.dataset.tags!).includes(tag));
+		}
+	}
+	function update() {
+		const q = new URLSearchParams({ lang });
+		if (tag) q.set("tag", tag);
+		history.replaceState(null, "", `?${q}`);
+		show();
+	}
+	for (const b of tags) {
+		b.addEventListener("click", () => {
+			tag = tag === b.dataset.tag ? null : b.dataset.tag!;
+			update();
+		});
+	}
+	for (const b of langs) {
+		b.addEventListener("click", () => {
+			lang = b.dataset.set as Lang;
+			localStorage.setItem("lang", lang);
+			update();
+		});
+	}
+	show();
+</script>
