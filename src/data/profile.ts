@@ -120,4 +120,10 @@ export const papers: Entry[] = [
 		where: "한국정보보호학회",
 		when: "",
 	},
+	{
+		what: "LEAD: LLM 기반 Android 딥링크 세션 탈취 취약점 정적 분석",
+		where: "한국정보보호학회 동계학술대회 (CISC-W'26)",
+		when: "Oct 2026",
+		link: "/blog/lead-android-deeplink-ko/",
+	},
 ];
