@@ -1,10 +1,12 @@
 ---
 import { site } from "@/config";
 
+/** 한국어 글에서 Posts를 누르면 한국어 목록으로 갑니다. */
+const { lang } = Astro.props as { lang?: string };
 const path = Astro.url.pathname;
 const links = [
 	{ href: "/", text: "About", on: path === "/" },
-	{ href: "/blog/", text: "Posts", on: path.startsWith("/blog") },
+	{ href: lang === "ko" ? "/blog/?lang=ko" : "/blog/", text: "Posts", on: path.startsWith("/blog") },
 ];
 ---
 

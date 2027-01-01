@@ -2,7 +2,7 @@
 import "@/styles/article.css";
 
 import { Image } from "astro:assets";
-import { render } from "astro:content";
+import { getCollection, render } from "astro:content";
 import Cover from "@/components/Cover.astro";
 import { giscus, site } from "@/config";
 import Layout from "@/layouts/Layout.astro";
@@ -10,10 +10,17 @@ import { day, getPosts, minutes, type Post, postUrl } from "@/utils/posts";
 
 export async function getStaticPaths() {
 	const posts = await getPosts();
-	return posts.map((post) => ({
-		params: { post: post.id },
-		props: { post, translation: posts.find((p) => p.id === post.data.translation) },
-	}));
+	const ids = new Set((await getCollection("posts")).map((p) => p.id));
+	return posts.map((post) => {
+		const { translation } = post.data;
+		if (translation && !ids.has(translation)) {
+			throw new Error(`${post.id}: translation에 적은 글이 없습니다: ${translation}`);
+		}
+		return {
+			params: { post: post.id },
+			props: { post, translation: posts.find((p) => p.id === translation) },
+		};
+	});
 }
 
 type Props = { post: Post; translation?: Post };
@@ -22,10 +29,13 @@ const { title, description, createdAt, updatedAt, tags, image, lang } = post.dat
 const { Content, headings } = await render(post);
 /** 이 글과 같은 언어의 목록 */
 const list = `/blog/?lang=${lang}`;
+const alternates = translation
+	? [post, translation].map((p) => ({ lang: p.data.lang, href: postUrl(p.id) }))
+	: [];
 const top = Math.min(...headings.map((h) => h.depth));
 ---
 
-<Layout {title} {description} {createdAt} {updatedAt} og={post.id} background={post.id}>
+<Layout {title} {description} {lang} {alternates} {createdAt} {updatedAt} og={post.id} background={post.id}>
 	<Fragment slot="left">
 		{headings.length > 1 && (
 			<details class="card toc" lang={lang}>

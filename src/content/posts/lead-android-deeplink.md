@@ -10,7 +10,7 @@ LEAD will be presented as a poster at CISC-W'26, the 2026 winter conference of t
 
 ---
 
-![](../../assets/posts/lead-android-deeplink/1.png)
+![LEAD finds the deep links in an APK and follows one of them to code that loads its URL in a WebView](../../assets/posts/lead-android-deeplink/1.png)
 
 Earlier this year, I worked on a [project](/blog/ai-vulnerability-workflow/) that used AI to find vulnerabilities in open-source code. This time, I wanted to analyze real services whose source code is not public. I picked Android apps as the first target and looked for session hijacking vulnerabilities through deep links.
 
@@ -58,7 +58,7 @@ They were all session hijacking, but the code to check was different. If the tok
 
 LEAD (LLM-based Exploitation of Android Deep-links) is a tool that statically analyzes APKs with LLMs and writes up vulnerability candidates as a report. I then reproduce the paths in the report manually on a real device.
 
-![](../../assets/posts/lead-android-deeplink/2.png)
+![How LEAD works: it takes an APK, restores the source, and lists external endpoints. It analyzes each endpoint for four vulnerability types, reviews the candidates twice, and follows paths into internal features. It then outputs the selected candidates with code evidence for dynamic verification](../../assets/posts/lead-android-deeplink/2.png)
 
 After decompiling the APK, LEAD extracts the external endpoints. Four types of analysis agents then check each endpoint separately. A static review agent compares the resulting candidates against the code again, and paths that lead to internal features are analyzed further, all the way inside.
 

@@ -11,10 +11,19 @@ const slug = (name ?? title)
   .replace(/[^\p{L}\p{N}]+/gu, "-")
   .replace(/^-|-$/g, "");
 const file = `src/content/posts/${slug}.md`;
+if (!slug) {
+  console.error("주소에 쓸 이름을 영문으로 적어주세요.");
+  process.exit(1);
+}
 if (existsSync(file)) {
   console.error(`이미 있는 글입니다: ${file}`);
   process.exit(1);
 }
+// 이름이 -ko로 끝나면 한국어판으로 만듭니다.
+const original = slug.replace(/-ko$/, "");
+const korean = slug.endsWith("-ko")
+  ? `lang: ko\n${existsSync(`src/content/posts/${original}.md`) ? `translation: ${original}\n` : ""}`
+  : "";
 writeFileSync(
   file,
   `---
@@ -22,7 +31,7 @@ title: ${JSON.stringify(title)}
 description: ""
 createdAt: ${new Date().toISOString()}
 tags: ["AI for Security"]
-draft: true
+${korean}draft: true
 ---
 
 `

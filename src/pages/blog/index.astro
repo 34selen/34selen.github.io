@@ -14,7 +14,7 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))]
 	.sort((a, b) => b.en - a.en);
 ---
 
-<Layout title="Posts" background="blog">
+<Layout title="Posts" description="Posts about 0-days, AI for security, and CTF challenges." background="blog">
 	<Card slot="left" title="Tags" icon="tag">
 		<div class="tags">
 			{
@@ -89,7 +89,24 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))]
 
 	const query = new URLSearchParams(location.search);
 	let tag = query.get("tag");
-	let lang: Lang = (query.get("lang") ?? localStorage.getItem("lang")) === "ko" ? "ko" : "en";
+	// 없는 태그로 들어오면 전체 목록을 보여줍니다.
+	if (![...tags].some((b) => b.dataset.tag === tag)) tag = null;
+	let lang: Lang = (query.get("lang") ?? saved()) === "ko" ? "ko" : "en";
+	if (query.has("lang")) save();
+
+	// 브라우저가 저장소를 막아도 목록은 동작해야 합니다.
+	function saved() {
+		try {
+			return localStorage.getItem("lang");
+		} catch {
+			return null;
+		}
+	}
+	function save() {
+		try {
+			localStorage.setItem("lang", lang);
+		} catch {}
+	}
 
 	function show() {
 		for (const b of langs) b.setAttribute("aria-pressed", String(b.dataset.set === lang));
@@ -117,7 +134,7 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))]
 	for (const b of langs) {
 		b.addEventListener("click", () => {
 			lang = b.dataset.set as Lang;
-			localStorage.setItem("lang", lang);
+			save();
 			update();
 		});
 	}

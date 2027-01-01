@@ -10,7 +10,9 @@ translation: llm-multi-agent-0day-ko
 
 Until now, my cybersecurity studies in college were mostly focused on wargames and CTFs. While finding vulnerabilities and successfully exploiting them in a controlled environment was fun, I always had a desire to find vulnerabilities in the "Real World."
 
-Joining the BoB (Best of the Best, South Korea's cybersecurity training program) 14th Vulnerability Analysis Track made me realize that the paradigm of the security industry is shifting. Mentors mentioned that AI is becoming highly capable of hacking and will take over many parts of security in the future, emphasizing that the ability to utilize AI effectively will be a crucial skill for hackers. Seeing the AI Cyber Challenge (AIxCC) further convinced me that "AI for Security" will soon become the mainstream. This belief solidified as AI evolved beyond simple web UI chatbots to CLI-based tools like Claude Code and Codex, the emergence of MCP, and AI models taking first place on bug bounty platforms.
+Joining the BoB (Best of the Best, South Korea's cybersecurity training program) 14th Vulnerability Analysis Track made me realize that the paradigm of the security industry is shifting. Mentors mentioned that AI is becoming highly capable of hacking and will take over many parts of security in the future, emphasizing that the ability to utilize AI effectively will be a crucial skill for hackers. Seeing the AI Cyber Challenge (AIxCC) further convinced me that "AI for Security" will soon become the mainstream. This belief grew stronger as AI moved beyond web UI chatbots to CLI-based tools like Claude Code and Codex, as MCP emerged, and as AI took first place on bug bounty platforms.
+
+I designed and built this workflow in my spare time during the BoB program. During the team project period, though, I focused on the project and had no time to report the vulnerabilities the workflow had found. Once the project wrapped up in late December, I started verifying the accumulated findings one by one, writing reports, and submitting them. Some were accepted and earned CVEs and bounties.
 
 ## Target Selection
 
@@ -25,13 +27,15 @@ Ultimately, I targeted web open-source projects with massive codebases that I am
 
 I experimented with various workflows, but the two I currently use as my main drivers share a common structure: the 'Vulnerability Discovery' and 'False Positive Verification' stages are strictly separated. The core idea is not to use an expensive model for the entire process, but to efficiently route the data to the appropriate models at each stage.
 
-![](../../assets/posts/llm-multi-agent-0day/1.jpg)
+![AIxCC (AI Cyber Challenge) logo](../../assets/posts/llm-multi-agent-0day/1.jpg)
 
 I adopted this architecture inspired by Theori's 'RoboDuck' case from AIxCC. While RoboDuck used fuzzing (which consumes more tokens), seeing that it could cost over $1,000 per hour made me realize that to ensure sustainability, I couldn't just use the absolute best model for everything. I needed to mix and match models based on necessity.
 
 While comparing benchmarks of various low-cost LLMs, I came across an article on GeekNews about the GLM model, which seemed to offer a great balance of performance and price. Among GLM models, the recently released GLM-5 performs about 20% better than GLM-4.7, but consumes three times as many tokens. Since web vulnerabilities often require detecting logic bugs like IDOR rather than highly complex reasoning, I decided that increasing the invocation frequency of a cheaper model would be more effective than using a slightly better one. Thus, I used the affordable GLM-4.7 as my primary workhorse.
 
-![](../../assets/posts/llm-multi-agent-0day/2.png)
+![Bar chart of the Artificial Analysis Coding Index, where GLM-5 scores 44 and GLM-4.7 scores 36](../../assets/posts/llm-multi-agent-0day/2.png)
+
+*Coding Index benchmark by model*
 
 - **Finding (GLM-4.7):** Searches for vulnerability candidates. I created several workflow variations by tweaking the prompt in this finding stage.
 - **Semi-Triage (GLM-5):** Filters out obvious false positives from the candidates generated in Step 1 using GLM-5, which performs better than GLM-4.7.
@@ -65,13 +69,13 @@ If a human were to perform this analysis manually, they would have to cross-refe
 
 The most representative case is the Privilege Escalation vulnerability (CVE-2026-21721) I found in Grafana's dashboard permission management API using this LLM workflow.
 
-![](../../assets/posts/llm-multi-agent-0day/3.png)
+![Grafana Labs advisory for CVE-2026-21721, a cross-dashboard privilege escalation rated High with a CVSS score of 8.1](../../assets/posts/llm-multi-agent-0day/3.png)
 
 ### Description
 
 Grafana allows setting individual permissions (Read/Write/Admin) for each dashboard. Under a normal security model, a user should only be able to invoke the permission control API for specific dashboards where they are designated as a 'Permission Admin'.
 
-However, the loophole the AI discovered was that Grafana's dashboard permission API (GET/POST /api/dashboards/uid/<uid>/permissions) did not validate the Scope of the target dashboard.
+However, the loophole the AI discovered was that Grafana's dashboard permission API (`GET/POST /api/dashboards/uid/<uid>/permissions`) did not validate the Scope of the target dashboard.
 
 - **Root Cause:** When calling the internal permission validation logic ac.EvalPermission, it did not pass the target dashboard's UID scope as an argument. It only checked if the user possessed the dashboards.permissions:read/write action privilege. Because of this, if a user has Admin privileges over even a single dashboard in the system, they obtain a valid privilege to perform the dashboards.permissions:write action. Since the server doesn't check which dashboard this privilege is directed at, the attacker can read or modify the permission data of all other dashboards they originally had no access to.
 
@@ -80,6 +84,8 @@ However, the loophole the AI discovered was that Grafana's dashboard permission 
 This is a critical Privilege Escalation flaw where a user with admin rights over one specific dashboard can arbitrarily hijack the control of other sensitive dashboards within the organization. By assigning themselves as an Admin of other dashboards, the attacker gains full access to previously inaccessible data.
 
 Ultimately, this flaw was assigned CVE-2026-21721 (CVSS 8.1). Questioning "Why wasn't the UID scope passed as a validation argument here?" while checking all permissions in a massive codebase is something a human security engineer might accidentally gloss over, but the AI pinpointed this logical inconsistency with the security engine accurately.
+
+The full report is in [CVE-2026-21721](/blog/cve-2026-21721-grafana/).
 
 ### Other 0-days
 

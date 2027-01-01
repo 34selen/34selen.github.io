@@ -11,7 +11,7 @@ LEAD는 한국정보보호학회 2026년 동계학술대회(CISC-W'26)에서 포
 
 ---
 
-![](../../assets/posts/lead-android-deeplink/1.png)
+![LEAD가 APK의 딥링크를 찾고, 그중 하나가 WebView에서 URL을 여는 코드로 이어지는 것을 추적한다](../../assets/posts/lead-android-deeplink/1.png)
 
 올해 초에는 AI로 오픈소스 코드에서 취약점을 찾는 [프로젝트](/blog/ai-vulnerability-workflow-ko/)를 했다. 이번에는 소스코드가 공개되지 않은 실제 서비스도 분석해보고 싶었다. 그 첫 대상으로 Android 앱을 골라, 딥링크를 통한 세션 탈취 취약점을 찾아봤다.
 
@@ -59,7 +59,7 @@ WebView에도 동일 출처 정책이나 쿠키 보호는 적용된다. 다만 �
 
 LEAD(LLM-based Exploitation of Android Deep-links)는 LLM으로 APK를 정적으로 분석하고 취약점 후보를 보고서로 정리하는 도구다. 보고서에 나온 경로는 이후에 실제 단말에서 수동으로 재현한다.
 
-![](../../assets/posts/lead-android-deeplink/2.png)
+![LEAD의 분석 과정. APK에서 외부 endpoint를 뽑아 네 가지 유형으로 분석하고, 두 단계로 재검토한다. 내부로 이어지는 경로를 추가로 추적한 뒤 선별된 후보와 코드 근거를 출력하고, 동적 검증으로 세션 탈취를 확정한다](../../assets/posts/lead-android-deeplink/2.png)
 
 APK를 디컴파일한 뒤 외부 endpoint를 추출한다. 각 endpoint는 네 가지 유형의 분석 에이전트가 따로 확인한다. 여기서 나온 후보는 정적 재검토 에이전트가 코드와 다시 대조하고, 내부 기능으로 연결되는 경로는 그 안쪽까지 추가로 분석한다.
 

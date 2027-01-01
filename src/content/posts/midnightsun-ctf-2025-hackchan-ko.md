@@ -7,9 +7,9 @@ lang: ko
 translation: midnightsun-ctf-2025-hackchan
 ---
 
-물건구매,송금,faq기능이 있는 플라스크로 구현된 구매 페이지이다.
+물건 구매, 송금, FAQ 기능이 있는 Flask 기반 구매 페이지다.
 
-### 1.xss
+## 1. XSS
 
 ```python
  case 'faq':#get
@@ -32,28 +32,29 @@ translation: midnightsun-ctf-2025-hackchan
                     template = 'faq/faq.html'
 ```
 
-에서 faq에서 내가 넣은 검색어랑 가장 유사한 label을 찾고 파일명안에 label이있으면 template으로 사용하는 코드이다. 여기서 answers파일중에 .intermediaries.html.swp 파일이있는데 플라스크에서 템플릿을 랜더링할때
-
-jinja2.select\_autoescape 함수에서
+FAQ에서 내가 넣은 검색어와 가장 유사한 label을 찾고, 파일명에 그 label이 있으면 템플릿으로 사용하는 코드다. answers 파일 중에는 `.intermediaries.html.swp`가 있다. Flask가 템플릿을 렌더링할 때 `jinja2.select_autoescape`는 다음과 같이 동작한다.
 
 ```python
 jinja2.select_autoescape(enabled_extensions=('html', 'htm', 'xml'), disabled_extensions=(), default_for_string=True, default=False)
 ```
 
-기본값은 html,htm,xml만 이스케이프를 해주기때문에 .swp파일을 통해 이스케이프를 탈출할 수 있다. 이를 통해 xss가능
+기본값은 html, htm, xml만 이스케이프하기 때문에 `.swp` 파일을 통해 이스케이프를 피할 수 있다. 이를 통해 XSS가 가능하다.
 
-xss를 통해 어드민이 나에게 송금하는 post요청을 보내도록 할 수 있다.
+XSS를 통해 어드민이 나에게 송금하는 POST 요청을 보내도록 할 수 있다.
 
-### 2. 큰값 송금
+## 2. 큰 값 송금
 
-어드민은 송금이 가능한데 10원이하로 송금해서는 목표인 999999999원을 채울 수 없다.따라서 더 큰값을 송금해줘야하는데
+어드민은 송금할 수 있지만, 10원 이하로 송금해서는 목표인 999999999원을 채울 수 없다. 따라서 더 큰 값을 송금하게 해야 한다.
 
-코드에서는 내가 송금시도하면 confirm\_transaction과 send\_transaction을 스케쥴러를 통해서 따로 관리하기 때문에 race컨디션을 통하여 confirm된 이후에 send되기전에 값을 올려버릴 수 있다.  
-form\_data = dict(request.form)
+송금을 시도하면 코드는 `confirm_transaction`과 `send_transaction`을 스케줄러를 통해 따로 처리한다. 그래서 레이스 컨디션을 이용하면 confirm된 이후, send되기 전에 값을 올릴 수 있다.
 
-transaction = Transaction.update\_or\_create(current\_user.id, form\_data)
+```python
+form_data = dict(request.form)
 
-에서 인자가 키가 제한된게 아니라 request.form을 dict화 해서 넣어주기때문에
+transaction = Transaction.update_or_create(current_user.id, form_data)
+```
+
+여기서 인자의 키는 제한되지 않고, `request.form`을 dict로 바꿔 그대로 넣어준다.
 
 ```python
 @classmethod
@@ -78,7 +79,7 @@ transaction = Transaction.update\_or\_create(current\_user.id, form\_data)
         return existing_transaction if transaction_id else new_transaction
 ```
 
-에서 이미있는 transaction\_id를 넣어주면 10원 이상의 더 큰값으로 덮어씌울 수있다.
+따라서 이미 있는 `transaction_id`를 넣으면 10원보다 큰 값으로 덮어쓸 수 있다.
 
 ```html
 Do you have a press kit available that includes company logos and release templates?
@@ -115,9 +116,9 @@ attack();
 </script>
 ```
 
-로 1원 보내고 20밀리세컨드후에 1000000000원 으로 덮어씌우는 xss용 html코드이다. 띄어쓰기가있으면안되고 url인코딩을 해줘야한다.
+1원을 보내고 20밀리초 뒤에 1000000000원으로 덮어쓰는 XSS용 HTML 코드다. 띄어쓰기가 있으면 안 되고 URL 인코딩을 해야 한다.
 
-## 익스코드
+## 익스플로잇 코드
 
 ```python
 import requests
@@ -144,4 +145,4 @@ result=requests.post(url,params=params,data=data,cookies=cookie)
 print(result.text)
 ```
 
-로 익스에 성공하였다.
+이 코드로 익스플로잇에 성공했다.
