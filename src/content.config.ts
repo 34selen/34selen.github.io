@@ -12,7 +12,7 @@ const posts = defineCollection({
 			updatedAt: z.coerce.date().optional(),
 			tags: z.array(z.string()).default([]),
 			draft: z.boolean().default(false),
-			/** 글 맨 위 그림. 없으면 파일 이름으로 만든 글자 무늬가 나옵니다. */
+			/** 글 맨 위 그림. 없어도 됩니다. */
 			image: image().optional(),
 			lang: z.enum(["ko", "en"]).default("en"),
 			/** 다른 언어로 쓴 같은 글의 파일 이름 */

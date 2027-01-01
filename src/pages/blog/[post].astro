@@ -3,7 +3,6 @@ import "@/styles/article.css";
 
 import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
-import Cover from "@/components/Cover.astro";
 import { giscus, site } from "@/config";
 import Layout from "@/layouts/Layout.astro";
 import { day, getPosts, minutes, type Post, postUrl } from "@/utils/posts";
@@ -57,13 +56,7 @@ const top = Math.min(...headings.map((h) => h.depth));
 	</Fragment>
 	<article class="card" lang={lang}>
 		<header>
-			{
-				image ? (
-					<Image src={image} alt="" class="hero" loading="eager" />
-				) : (
-					<Cover text={post.id} />
-				)
-			}
+			{image && <Image src={image} alt="" class="hero" loading="eager" />}
 			<div class="label">
 				<h1>{title}</h1>
 				<p lang="en">
@@ -117,9 +110,7 @@ const top = Math.min(...headings.map((h) => h.depth));
 		display: block;
 		width: 100%;
 		height: auto;
-	}
-	.label {
-		margin-top: 1.25rem;
+		margin-bottom: 1.25rem;
 	}
 	h1,
 	.label p {
