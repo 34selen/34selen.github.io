@@ -25,6 +25,11 @@ export const experience: Entry[] = [
 		when: "2025",
 	},
 	{ what: "THEORI", where: "Researcher Intern, Xint", when: "Jul 2026 – Present" },
+	{
+		what: "Korea University",
+		where: "Master's Student, Department of Cybersecurity",
+		when: "Mar 2027 –",
+	},
 ];
 
 export const activities: Entry[] = [
