@@ -7,6 +7,7 @@ export const site = {
 	url: "https://34selen.github.io",
 	description: "se1en's security blog on finding vulnerabilities with AI",
 	github: "https://github.com/34selen",
+	x: "https://x.com/se1en3434",
 };
 
 type Giscus = {

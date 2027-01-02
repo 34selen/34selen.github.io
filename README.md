@@ -26,7 +26,7 @@ push하면 GitHub Actions가 빌드해서 배포합니다.
 | 바꿀 것                               | 파일                                               |
 | ------------------------------------- | -------------------------------------------------- |
 | About Me, 0-day 목록                  | `src/data/profile.ts`                              |
-| 블로그 이름, 주소, GitHub 링크, 댓글 | `src/config.ts`                                    |
+| 블로그 이름, 주소, GitHub·X 링크, 댓글 | `src/config.ts`                                    |
 | 색                                    | `src/styles/global.css` (댓글은 `public/giscus.css`) |
 | 프로필 그림                           | `src/assets/avatar.png`, `public/favicon.png` (탭) |
 

@@ -4,7 +4,13 @@ import { getIconData, iconToSVG } from "@iconify/utils";
 
 type Props = { name: string };
 const { name } = Astro.props;
-const data = getIconData(icons, name);
+// Lucide의 x는 닫기 표시라서 X 로고는 직접 넣습니다.
+const xLogo = {
+	width: 24,
+	height: 24,
+	body: '<path transform="translate(2.4 2.4) scale(.8)" fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>',
+};
+const data = name === "x-logo" ? xLogo : getIconData(icons, name);
 if (!data) throw new Error(`아이콘이 없습니다: ${name} (https://lucide.dev/icons)`);
 const svg = iconToSVG(data);
 ---
